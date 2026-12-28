@@ -30,7 +30,7 @@ def str_to_float_converter(use_none_on_fail=False):
         """
         try:
             return float(Fraction(s))
-        except ValueError:
+        except (ValueError, ZeroDivisionError, OverflowError):
             if use_none_on_fail:
                 return None
             raise
@@ -51,7 +51,7 @@ def str_to_int_converter(use_none_on_fail=False):
             if frac.denominator == 1:
                 return int(frac)
             raise ValueError("{} is not an integer".format(frac))
-        except ValueError:
+        except (ValueError, ZeroDivisionError):
             if use_none_on_fail:
                 return None
             raise
